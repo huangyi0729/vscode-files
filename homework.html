@@ -1,0 +1,95 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ========== 吸顶导航栏 ========== -->
+    <header class="header">
+        <nav class="navbar">
+            <ul>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="https://www.baidu.com/" target="_blank">百度一下</a></li>
+                <li><a href="https://csdn.net" target="_blank">技术博客</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ========== 主体：侧边栏 + 主内容 ========== -->
+    <div class="app-container">
+
+        <!-- ===== 左侧边栏 (230px) ===== -->
+        <aside class="sidebar">
+            <!-- 头像 -->
+            <div class="avatar-container">
+                <div class="avatar-wrapper">
+                    <img src="https://picsum.photos/200/200" alt="头像">
+                </div>
+                <span class="online-badge"></span>
+            </div>
+
+            <!-- 个人信息 -->
+            <div class="profile-info">
+                <h1>张三</h1>
+                <p class="title">程序员</p>
+                <p class="email">example@qq.com</p>
+                <!-- 可以加更多信息 -->
+                <div class="contact-detail">
+                    <span>138-0000-8888</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== 右侧主内容区 ===== -->
+        <main class="main-content">
+
+            <!-- 双列布局：关于我 + 技能 -->
+            <section class="two-column" id="about">
+                <!-- 左列：关于我 -->
+                <div class="col-left">
+                    <h2>关于我</h2>
+                    <p>热爱编程的 Python 开发者,能熟练掌握各种算法.</p>
+                    <p>擅长将复杂问题简单化，注重代码质量与用户体验。</p>
+                </div>
+
+                <!-- 右列：技能（标签云） -->
+                <div class="col-right" id="skills">
+                    <h2>我掌握的技术</h2>
+                    <div class="tag-cloud">
+                        <span class="tag">Python</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">CNN</span>
+                        <span class="tag">PyTorch</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">Git</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 联系方式 -->
+            <aside class="contact-bottom">
+                <p>邮箱:example@qq.com | phone:138-0000-8888</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+                <p>测试滚动效果</p><p>测试滚动效果</p><p>测试滚动效果</p>
+            </aside>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>2026 张三的简历</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+/* ========== 全局重置 ========== */
+:root{
+    --radius:18px;
+    --shadow:0 2px 8px rgba(0, 0, 0, 0.08);
+    --color_primary:#2563eb;
+    --gap_large:32px;
+    --nav-offset:90px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    padding-top: 70px;          /* 给固定导航栏留出空间 */
+}
+
+/* ========== 1. 固定导航栏 ========== */
+.header {
+    position: fixed;            /* 固定定位 */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: white;
+    box-shadow:var(--shadow);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap:var(--gap_large);
+    padding-left: 0;
+    margin: 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navbar a:hover {
+    color: #ff6600;
+}
+
+/* ========== 2. 主体容器 ========== */
+.main-content {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+/* ========== 3. 顶部个人信息区 ========== */
+.profile-header {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;       /* 垂直居中 */
+    gap: 32px;
+    flex-wrap: wrap;           /* 小屏幕自动换行 */
+}
+
+/* 头像容器（带绿点） */
+.profile-header .avatar-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-header .avatar-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.profile-header .avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 头像右下角绿色小圆点 */
+.profile-header .online-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 2px solid white;
+    z-index: 10;
+}
+
+/* 姓名 + 职位 */
+.profile-info {
+    flex: 0 0 auto;
+}
+
+.profile-info h1 {
+    font-size: 28px;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.profile-info .title {
+    font-size: 16px;
+    color: var(--color_primary);
+    font-weight: 500;
+}
+
+/* 联系方式（邮箱 + 电话） */
+.profile-contact {
+    margin-left: auto;         /* 靠右对齐 */
+    text-align: right;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.profile-contact p {
+    margin: 0;
+    color: #475569;
+}
+
+/* ========== 4. 双列布局（关于我 + 技能） ========== */
+.two-column {
+    display: flex;
+    gap: var(--gap_large);
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+
+.col-left,
+.col-right {
+    flex: 1;
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.col-left {
+    background: #e3f2fd;
+}
+.col-right {
+    background: #fff3e0;
+}
+
+/* 标题装饰条 */
+.col-left h2::before,
+.col-right h2::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 6px;
+    background-color: #2563eb;
+    margin-right: 12px;
+    vertical-align: middle;
+    border-radius: 4px;
+}
+
+/* ========== 5. 技能标签云 ========== */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.tag {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+}
+
+/* 技能标签奇偶行交替颜色 */
+.tag:nth-child(odd) {
+    background-color: #e0f2fe;   /* 浅蓝色 */
+}
+.tag:nth-child(even) {
+    background-color: white;   /* 白色 */
+}
+
+/* 悬停时统一变为蓝色（覆盖奇偶颜色） */
+.tag:hover {
+    background: #2563eb !important;
+    color: white;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+}
+
+/* ========== 6. 底部联系方式 ========== */
+.footer-contact {
+    background: white;
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    color: #475569;
+    margin-bottom: 24px;
+}
+
+.footer-contact p {
+    color: #475569;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ========== 7. 底部项目卡片 ========== */
+.card-wrap{
+  width: 100%;
+  margin: 0 auto 30px; /* 底部留30px空白 */
+  display: flex;
+  flex-direction: column;  /* 纵向排列 */
+  gap: 32px;               /* 卡片之间的垂直间距 */
+}
+.project{
+    padding:30px;
+    border-radius:var(--radius);
+    box-shadow:0 2px 8px rgba(149, 18, 18, 0.06);
+    transition:transform 0.5s ease,box-shadow 0.5s ease;
+    background:#e8eaf6;
+}
+
+.project:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 32px rgba(0,0,0,0.12);
+}
+/* ========== 8. 页脚版权 ========== */
+.site-footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 24px;
+}
+
+.site-footer p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* 添加滚动偏移 */
+[id] {
+    scroll-margin-top: var(--nav-offset);
+}
+
+/* ========== 9. 响应式：小屏幕适配 ========== */
+@media (max-width: 768px) {
+    .profile-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .profile-contact {
+        margin-left: 0;
+        text-align: center;
+    }
+    .two-column {
+        flex-direction: column;
+    }
+    .navbar ul {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ========== 10. 加载动画 ========== */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    /* 动画：延迟2秒后开始淡出，持续1秒，最终保持隐藏 */
+    animation: hideLoader 1s ease 2s forwards;
+    pointer-events: none;  /* 让点击穿透，不影响底层交互 */
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #e2e8f0;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hideLoader {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
