@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>计算器 · 加减乘除</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-size: 26px;
+            padding: 30px;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f7f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 32px;
+            padding: 30px 25px 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        /* 显示区 */
+        #display {
+            background: #f0f4f8;
+            border-radius: 20px;
+            padding: 20px 24px;
+            text-align: right;
+            font-size: 48px;
+            font-weight: 600;
+            color: #1a202c;
+            letter-spacing: 2px;
+            min-height: 80px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+        #display.error {
+            color: #e53e3e;
+            font-size: 36px;
+        }
+
+        /* 按钮网格 */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        /* 通用按钮 */
+        button {
+            font-size: 24px;
+            padding: 18px 0;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            background: #edf2f7;
+            color: #2d3748;
+            transition: background 0.15s, transform 0.08s;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        button:active {
+            transform: scale(0.94);
+        }
+
+        /* 数字按钮 */
+        .num {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+        }
+        .num:hover {
+            background: #f7fafc;
+        }
+
+        /* 运算符按钮 */
+        .op {
+            background: #bee3f8;
+            color: #2b6cb0;
+        }
+        .op:hover {
+            background: #90cdf4;
+        }
+
+        /* 清零按钮 */
+        .clear {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        .clear:hover {
+            background: #feb2b2;
+        }
+
+        /* 等号按钮 */
+        .equal {
+            background: #3182ce;
+            color: white;
+        }
+        .equal:hover {
+            background: #2b6cb0;
+        }
+
+        /* 0 占两列，等号占两列（用 grid-column 控制） */
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        /* 空占位格子（保留透明） */
+        .empty {
+            background: transparent;
+            box-shadow: none;
+            cursor: default;
+            pointer-events: none;
+        }
+        .empty:active {
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <!-- 显示屏 -->
+    <div id="display">0</div>
+
+    <!-- 按钮区域 -->
+    <div class="buttons">
+        <!-- 第一行：清零 + 占位 + 占位 + 除法 -->
+        <button class="clear" id="clear">归零</button>
+        <div class="empty"></div>          <!-- 占位，无功能 -->
+        <div class="empty"></div>
+        <button class="op" data-op="÷">÷</button>
+
+        <!-- 第二行：7 8 9 × -->
+        <button class="num" data-digit="7">7</button>
+        <button class="num" data-digit="8">8</button>
+        <button class="num" data-digit="9">9</button>
+        <button class="op" data-op="*">*</button>
+
+        <!-- 第三行：4 5 6 - -->
+        <button class="num" data-digit="4">4</button>
+        <button class="num" data-digit="5">5</button>
+        <button class="num" data-digit="6">6</button>
+        <button class="op" data-op="-">-</button>
+
+        <!-- 第四行：1 2 3 + -->
+        <button class="num" data-digit="1">1</button>
+        <button class="num" data-digit="2">2</button>
+        <button class="num" data-digit="3">3</button>
+        <button class="op" data-op="+">+</button>
+
+        <!-- 第五行：0（占两列） =（占两列） -->
+        <button class="num span-2" data-digit="0">0</button>
+        <button class="equal span-2" id="equals">=</button>
+    </div>
+</div>
+
+<script>
+    // ---------- DOM 引用 ----------
+    const display = document.getElementById('display');
+
+    // ---------- 状态 ----------
+    let currentInput = '0';      // 当前输入的数字（字符串）
+    let previousInput = null;    // 前一个操作数（数字）
+    let operator = null;        // 当前运算符（字符串 '+', '−', '×', '÷'）
+    let shouldResetInput = false; // 按下运算符后，输入新数字时是否重置
+
+    // ---------- 辅助函数 ----------
+    function updateDisplay(value) {
+        if (value === undefined || value === null) value = currentInput;
+        display.textContent = value;
+        display.classList.remove('error');
+    }
+
+    // 显示错误信息
+    function showError(msg) {
+        display.textContent = msg;
+        display.classList.add('error');
+    }
+
+    // 重置所有状态（清零）
+    function resetCalculator() {
+        currentInput = '0';
+        previousInput = null;
+        operator = null;
+        shouldResetInput = false;
+        updateDisplay();
+    }
+
+    // 将当前输入字符串转为数字，处理异常
+    function getCurrentNumber() {
+        const num = parseFloat(currentInput);
+        if (isNaN(num)) return 0;
+        return num;
+    }
+
+    // 执行运算 (a op b)
+    function compute(a, op, b) {
+        switch (op) {
+            case '+': return a + b;
+            case '-': return a - b;
+            case '*': return a * b;
+            case '÷':
+                if (b === 0) {
+                    return null; // 除零错误
+                }
+                return a / b;
+            default: return b; // 没有运算符时返回第二个操作数
+        }
+    }
+
+    // 计算并显示结果
+    function calculateResult() {
+        if (previousInput === null || operator === null) {
+            // 没有运算符，直接显示当前输入
+            return;
+        }
+        const a = previousInput;
+        const b = getCurrentNumber();
+        const result = compute(a, operator, b);
+        if (result === null) {
+            showError('不能除以 0');
+            // 保留状态，点击 C 恢复
+            return;
+        }
+        // 更新显示
+        currentInput = String(result);
+        updateDisplay();
+        // 重置状态（连续运算的起点就是结果）
+        previousInput = null;
+        operator = null;
+        shouldResetInput = true; // 下次输入重新开始
+    }
+
+    // ---------- 事件绑定 ----------
+
+    // 1) 数字按钮
+    document.querySelectorAll('.num').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const digit = this.dataset.digit;
+            // 如果当前显示错误，按数字时重置
+            if (display.classList.contains('error')) {
+                resetCalculator();
+            }
+            // 如果应该重置输入（刚按了运算符），则重新开始
+            if (shouldResetInput) {
+                currentInput = '0';
+                shouldResetInput = false;
+            }
+            // 限制长度（防止溢出）
+            if (currentInput.length > 15) return;
+            // 如果当前是 '0'，直接替换为数字，避免 "01" 之类
+            if (currentInput === '0' && digit !== '.') {
+                currentInput = digit;
+            } else {
+                currentInput += digit;
+            }
+            updateDisplay();
+        });
+    });
+
+    // 2) 运算符按钮
+    document.querySelectorAll('.op').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const op = this.dataset.op;
+            // 如果当前显示错误，禁止操作（必须清零）
+            if (display.classList.contains('error')) {
+                return;
+            }
+            const currentNum = getCurrentNumber();
+
+            // 如果已经有前一个操作数和运算符，且当前输入有效，则先计算连续运算
+            if (previousInput !== null && operator !== null && !shouldResetInput) {
+                const result = compute(previousInput, operator, currentNum);
+                if (result === null) {
+                    showError('不能除以 0');
+                    return;
+                }
+                // 将结果作为新的前一个操作数
+                previousInput = result;
+                currentInput = String(result);
+                updateDisplay();
+            } else {
+                // 否则将当前输入存为前一个操作数
+                previousInput = currentNum;
+            }
+
+            // 设置新的运算符
+            operator = op;
+            shouldResetInput = true; // 下次输入数字将重置显示
+        });
+    });
+
+    // 3) 等号按钮
+    document.getElementById('equals').addEventListener('click', function() {
+        if (display.classList.contains('error')) {
+            return; // 错误状态下等号无效
+        }
+        // 如果没有运算符，则直接显示当前数字（什么也不做）
+        if (operator === null) {
+            // 但可以清空 shouldResetInput 标志，防止下次输入追加
+            shouldResetInput = true;
+            return;
+        }
+        calculateResult();
+    });
+
+    // 4) 清零按钮
+    document.getElementById('clear').addEventListener('click', function() {
+        resetCalculator();
+    });
+
+
+    // ---------- 初始化 ----------
+    resetCalculator();
+</script>
+
+</body>
+</html>

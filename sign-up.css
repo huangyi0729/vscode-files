@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+}
+
+.register-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 35px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+.register-card h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e9edf2;
+    padding-bottom: 16px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 5px;
+}
+
+.pwd-wrapper {
+    position: relative;
+}
+
+.pwd-wrapper input,
+.form-group:not(.has-pwd) input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1.5px solid #d1d9e6;
+    border-radius: 12px;
+    background: #fafbfc;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+    color: #0f172a;
+}
+
+.pwd-wrapper input {
+    padding-right: 70px;
+}
+
+.pwd-wrapper input:focus,
+.form-group:not(.has-pwd) input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    background: #fff;
+}
+
+.toggle-pwd,
+.toggle-pwd-confirm {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #6366f1;
+    cursor: pointer;
+    user-select: none;
+    background: #f1f5f9;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.toggle-pwd:hover,
+.toggle-pwd-confirm:hover {
+    background: #e2e8f0;
+}
+
+/* 错误/成功状态边框 */
+.form-group.error input,
+.form-group.error .pwd-wrapper input {
+    border-color: #ef4444 !important;
+    background: #fef2f2;
+}
+
+.form-group.success input,
+.form-group.success .pwd-wrapper input {
+    border-color: #22c55e !important;
+    background: #f0fdf4;
+}
+
+/* 反馈文字容器 */
+.feedback-msg {
+    font-size: 13px;
+    min-height: 20px;
+    margin-top: 4px;
+    padding-left: 4px;
+    font-weight: 500;
+    transition: 0.15s;
+}
+
+/* 错误文字红色 */
+.form-group.error .feedback-msg {
+    color: #ef4444;
+}
+
+/* 成功文字绿色 */
+.form-group.success .feedback-msg {
+    color: #22c55e;
+}
+
+/* 密码强度 */
+.password-strength {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 12px;
+    transition: width 0.3s ease, background 0.3s ease;
+    background: #cbd5e1;
+}
+
+.strength-weak {
+    width: 33% !important;
+    background: #ef4444 !important;
+}
+.strength-medium {
+    width: 66% !important;
+    background: #f59e0b !important;
+}
+.strength-strong {
+    width: 100% !important;
+    background: #22c55e !important;
+}
+
+.strength-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    min-width: 60px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: #6366f1;
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover {
+    background: #4f46e5;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+.form-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.form-footer a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+.success-message {
+    text-align: center;
+    padding: 30px 0 10px;
+    animation: fadeIn 0.5s ease;
+}
+
+.success-icon {
+    font-size: 56px;
+    margin-bottom: 12px;
+}
+
+.success-message h2 {
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+.success-message p {
+    color: #475569;
+    font-size: 15px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 500px) {
+    .register-card {
+        padding: 28px 20px;
+    }
+}
